@@ -8,7 +8,7 @@ Timeline Social uses AngularJS 1.4 as HTML renderer with Bootstrap and Meteor 3 
 3. Run **meteor** at the cloned folder (--port 8080 if you want)
 4. Access localhost:8080 (if you specified the port)
 
-You can also try here:
+You can also try here (it's really slow sometimes):
 http://timelinesocial.meteor.com
 
 ## Meteor packages
