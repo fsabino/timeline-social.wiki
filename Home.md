@@ -75,10 +75,42 @@ Posts collection holds info like so:
 * Set posts as private or public
 * Follow users
 
-## TO-DO
+## TO-DO list
+* Unit tests using sanjo:jasmine and velocity:html-reporter
 * Unfollow users
 * Search users
 * Users profile page
 
 ## Security
-All angular functions call a server function that does processing. This is to make sure no one messes with things.
+All angular functions call a server function. This is to make sure no one messes with things. Like this one:
+
+client.js
+```javascript
+$scope.addPost = function(newPost) {
+    $meteor.call('addPost', newPost);
+};
+```
+
+postBox.js
+```javascript
+Meteor.methods({
+            /**
+             * @summary Adds a new post using the Meteor.userId() as reference
+             * @function addPost
+             * @locus Anywhere
+             * @method insert
+             * @memberOf Meteor.methods
+             */
+            addPost: function(text) {
+                // Make sure the user is logged in before inserting a post
+                if (!Meteor.userId()) {
+                    throw new Meteor.Error('not-authorized');
+                }
+                Posts.insert({
+                    text: text,
+                    createdAt: new Date(),
+                    owner: Meteor.userId(),
+                    username: Meteor.user().username
+                });
+            },
+```
