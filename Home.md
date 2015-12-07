@@ -2,6 +2,14 @@
 
 Timeline Social uses AngularJS 1.4 as HTML renderer with Bootstrap and Meteor 3 as backend.
 
+## How to setup?
+1. Install meteor - https://www.meteor.com/install
+2. Clone this repo - https://github.com/fsabino/timeline-social.git
+3. Run **meteor** at the cloned folder (--port 8080 if you want)
+4. Access localhost:8080 (if you specified the port)
+
+You can also try here:
+http://timelinesocial.meteor.com
 
 ## Meteor packages
 ```
@@ -60,3 +68,17 @@ Posts collection holds info like so:
     "private": false
 }
 ```
+
+## What is possible?
+* Add posts
+* Del posts
+* Set posts as private or public
+* Follow users
+
+## TO-DO
+* Unfollow users
+* Search users
+* Users profile page
+
+## Security
+All angular functions call a server function that does processing. This is to make sure no one messes with things.
